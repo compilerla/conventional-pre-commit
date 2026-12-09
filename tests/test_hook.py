@@ -1,4 +1,3 @@
-import os
 import subprocess
 
 import pytest
@@ -140,7 +139,7 @@ def test_main_fail__verbose(bad_commit_path, capsys):
     assert Colors.RESTORE in output
     assert Colors.YELLOW in output
     assert "Conventional Commit messages follow a pattern like" in output
-    assert f"type(scope): subject{os.linesep}{os.linesep}    extended body" in output
+    assert "type(scope): subject\n\n    extended body" in output
     assert "git commit --edit --file=.git/COMMIT_EDITMSG" in output
     assert "edit the commit message and retry the commit" in output
 

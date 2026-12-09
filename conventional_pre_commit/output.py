@@ -1,5 +1,3 @@
-import os
-
 from conventional_pre_commit.format import ConventionalCommit
 
 
@@ -36,7 +34,7 @@ def fail(commit: ConventionalCommit, use_color=True):
         f"{c.yellow}Your commit message does not follow Conventional Commits formatting{c.restore}",
         f"{c.blue}https://www.conventionalcommits.org/{c.restore}",
     ]
-    return os.linesep.join(lines)
+    return "\n".join(lines)
 
 
 def verbose_arg(use_color=True):
@@ -45,7 +43,7 @@ def verbose_arg(use_color=True):
         "",
         f"{c.yellow}Use the {c.restore}--verbose{c.yellow} arg for more information{c.restore}",
     ]
-    return os.linesep.join(lines)
+    return "\n".join(lines)
 
 
 def fail_verbose(commit: ConventionalCommit, use_color=True):
@@ -91,7 +89,7 @@ def fail_verbose(commit: ConventionalCommit, use_color=True):
             f"{c.yellow}to edit the commit message and retry the commit.{c.restore}",
         ]
     )
-    return os.linesep.join(lines)
+    return "\n".join(lines)
 
 
 def unicode_decode_error(use_color=True):
