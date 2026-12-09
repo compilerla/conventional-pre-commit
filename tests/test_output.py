@@ -1,5 +1,3 @@
-import os
-
 import pytest
 
 from conventional_pre_commit.format import ConventionalCommit
@@ -60,13 +58,14 @@ def test_fail_verbose(commit):
     output = output.replace(Colors.YELLOW, Colors.RESTORE).replace(Colors.RESTORE, "")
 
     assert "Conventional Commit messages follow a pattern like" in output
-    assert f"type(scope): subject{os.linesep}{os.linesep}    extended body" in output
+    assert "type(scope): subject\n\n    extended body" in output
     assert "Expected value for type from:" in output
     for t in commit.types:
         assert t in output
     assert "Expected value for scope but found none." in output
     assert "git commit --edit --file=.git/COMMIT_EDITMSG" in output
     assert "edit the commit message and retry the commit" in output
+    assert "\r" not in output  # Regression check to avoid double newline in Windows
 
 
 def test_fail_verbose__no_color(commit):
