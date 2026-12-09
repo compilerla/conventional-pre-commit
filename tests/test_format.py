@@ -784,3 +784,17 @@ def test_is_valid__missing_delimiter(conventional_commit):
 )
 def test_is_conventional(input, expected_result):
     assert is_conventional(input) == expected_result
+
+
+@pytest.mark.parametrize(
+    "input,expected_result",
+    [
+        ("wrong: subject", ["type"]),
+        ("feat subject", ["delim"]),
+        ("feat subject\n\nextended body\n", ["delim"]),
+        ("feat(scope): subject", []),
+        ("feat(scope): subject\n\nBREAKING CHANGE: description\n", []),
+    ],
+)
+def test_errors(conventional_commit, input, expected_result):
+    assert conventional_commit.errors(input) == expected_result
