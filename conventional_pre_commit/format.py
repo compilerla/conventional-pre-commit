@@ -196,8 +196,11 @@ class ConventionalCommit(Commit):
             groups.pop("scope", None)
 
         if not groups.get("body"):
+            groups.pop("body", None)
             groups.pop("multi", None)
             groups.pop("sep", None)
+
+        groups.pop("break", None)  # Always remove this optional item
 
         return [g for g, v in groups.items() if not v]
 
