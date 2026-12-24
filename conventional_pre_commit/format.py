@@ -121,14 +121,14 @@ class ConventionalCommit(Commit):
     @property
     def r_types(self):
         """Regex str for valid types."""
-        return f"(?i:{self._r_or(self.types)})"
+        return f"(?i:{self._r_or(map(re.escape, self.types))})"
 
     @property
     def r_scope(self):
         """Regex str for an optional (scope)."""
         escaped_delimiters = list(map(re.escape, [":", ",", "-", "/", ".", "#"]))  # type: ignore
         if self.scopes:
-            scopes = self._r_or(self.scopes)
+            scopes = self._r_or(map(re.escape, self.scopes))
             delimiters_pattern = self._r_or(escaped_delimiters)
             scope_pattern = rf"\(\s*(?:(?i:{scopes}))(?:\s*(?:{delimiters_pattern})\s*(?:(?i:{scopes})))*\s*\)"
 
