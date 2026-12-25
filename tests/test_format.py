@@ -477,6 +477,24 @@ def test_r_scope__scopes_uppercase(conventional_commit_scope_required):
     assert not regex.match("(API; CLIENT)")
 
 
+def test_r_scope__scopes_regex_chars(conventional_commit_scope_required):
+    conventional_commit_scope_required.scopes = ["c++", "node.js"]
+    regex = re.compile(conventional_commit_scope_required.r_scope)
+
+    assert regex.match("(c++)")
+    assert regex.match("(node.js)")
+    assert regex.match("(c++, node.js)")
+    assert not regex.match("(ccc)")
+    assert not regex.match("(node-js)")
+
+
+def test_r_types__regex_chars():
+    regex = re.compile(ConventionalCommit(types=["c++"]).r_types)
+
+    assert regex.fullmatch("c++")
+    assert not regex.fullmatch("ccc")
+
+
 def test_r_delim(conventional_commit):
     regex = re.compile(conventional_commit.r_delim)
 
